@@ -42,9 +42,16 @@ def _json_request(url: str) -> tuple[dict[str, Any] | list[Any], dict[str, str]]
         raise ValueError(f"Unable to verify public Gateway evidence: {type(exc).__name__}") from exc
 
 
-def _issue_author(issue: dict[str, Any], actor_login: str, actor_id: int, expected_state: str) -> None:
-    if "pull_request" in issue or issue.get("state") != expected_state:
-        raise ValueError(f"Gateway source Issue must be {expected_state}, not a pull request")
+def _issue_author(
+    issue: dict[str, Any], actor_login: str, actor_id: int,
+    expected_state: str | tuple[str, ...],
+) -> None:
+    allowed_states = (expected_state,) if isinstance(expected_state, str) else expected_state
+    expected_text = " or ".join(allowed_states)
+    if "pull_request" in issue:
+        raise ValueError(f"Gateway source Issue must be {expected_text}, not a pull request")
+    if issue.get("state") not in allowed_states:
+        raise ValueError(f"Gateway source Issue must be {expected_text}, not {issue.get('state')}")
     author = issue.get("user") or {}
     if (author.get("type") != "User" or not isinstance(author.get("login"), str)
             or author["login"].casefold() != actor_login.casefold()
@@ -183,7 +190,9 @@ def validate_attestation(
     if permission_issue.get("number") != permission_issue_number or dispatch_issue.get("number") != dispatch_issue_number:
         raise ValueError("Gateway Issue number does not match the requested source")
     _issue_author(permission_issue, actor_login, actor_id, "closed")
-    _issue_author(dispatch_issue, actor_login, actor_id, "open")
+    # Gateway closes successful dispatch request Issues after publishing the terminal result.
+    # The correlated result and successful Apply run below remain mandatory for either state.
+    _issue_author(dispatch_issue, actor_login, actor_id, ("open", "closed"))
     permission_envelope = _parse_envelope(permission_issue, gateway_repository, target_repository)
     dispatch_envelope = _parse_envelope(dispatch_issue, gateway_repository, target_repository)
     permission_request_id = permission_envelope.get("request_id")
