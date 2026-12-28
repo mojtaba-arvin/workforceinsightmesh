@@ -183,7 +183,9 @@ def validate_attestation(
     if permission_issue.get("number") != permission_issue_number or dispatch_issue.get("number") != dispatch_issue_number:
         raise ValueError("Gateway Issue number does not match the requested source")
     _issue_author(permission_issue, actor_login, actor_id, "closed")
-    _issue_author(dispatch_issue, actor_login, actor_id, "open")
+    # Gateway closes successful dispatch request Issues after publishing the terminal result.
+    # The correlated result and successful Apply run below remain mandatory for either state.
+    _issue_author(dispatch_issue, actor_login, actor_id, ("open", "closed"))
     permission_envelope = _parse_envelope(permission_issue, gateway_repository, target_repository)
     dispatch_envelope = _parse_envelope(dispatch_issue, gateway_repository, target_repository)
     permission_request_id = permission_envelope.get("request_id")
