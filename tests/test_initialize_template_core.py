@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import shutil
@@ -17,8 +18,19 @@ spec.loader.exec_module(initializer)
 class InitializerCoreTests(unittest.TestCase):
     def fixture(self, root: Path) -> None:
         (root / ".github").mkdir()
-        shutil.copy2(ROOT / ".github/agent-policy.json", root / ".github/agent-policy.json")
-        shutil.copy2(ROOT / "bootstrap-manifest.json", root / "bootstrap-manifest.json")
+        policy = json.loads((ROOT / ".github/agent-policy.json").read_text(encoding="utf-8"))
+        policy["trusted_actor_ids"] = []
+        policy_text = json.dumps(policy, indent=2, ensure_ascii=False) + chr(10)
+        (root / ".github/agent-policy.json").write_text(policy_text, encoding="utf-8")
+        manifest = json.loads((ROOT / "bootstrap-manifest.json").read_text(encoding="utf-8"))
+        manifest["identity"]["trusted_actor_ids"] = []
+        manifest["desired_state"]["managed_paths"][".github/agent-policy.json"]["sha256"] = hashlib.sha256(
+            policy_text.encode("utf-8")
+        ).hexdigest()
+        (root / "bootstrap-manifest.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + chr(10),
+            encoding="utf-8",
+        )
         template = ROOT / initializer.EXECUTION_SPEC_TEMPLATE
         destination = root / initializer.EXECUTION_SPEC_TEMPLATE
         destination.parent.mkdir(parents=True)

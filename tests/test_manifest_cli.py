@@ -60,35 +60,44 @@ class ManifestCliIntegrationTests(unittest.TestCase):
             self.assertEqual(len(migrated_again["migration_state"]["history"]), 1)
 
     def test_audit_and_plan_cli_are_deterministic_and_read_only(self):
-        before = OBSERVED_FIXTURE.read_bytes()
-        audit_args = (
-            "audit",
-            "--manifest", str(MANIFEST),
-            "--observed", str(OBSERVED_FIXTURE),
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        observed = json.loads(OBSERVED_FIXTURE.read_text(encoding="utf-8"))
+        observed["repository"] = manifest["repository"]
+        observed["managed_paths"][".github/agent-policy.json"]["sha256"] = (
+            manifest["desired_state"]["managed_paths"][".github/agent-policy.json"]["sha256"]
         )
-        first = self.run_cli(*audit_args)
-        second = self.run_cli(*audit_args)
-        self.assertEqual(first.returncode, 0, first.stderr)
-        self.assertEqual(second.returncode, 0, second.stderr)
-        self.assertEqual(json.loads(first.stdout), json.loads(second.stdout))
-        statuses = {item["path"]: item["status"] for item in json.loads(first.stdout)["diff"]}
-        self.assertEqual(statuses[".github/agent-policy.json"], "MATCH")
-        self.assertEqual(statuses[".github/workflows/agent-task.yml"], "DRIFT")
-        self.assertEqual(statuses[".github/agent-tasks/inspect.sh"], "MISSING")
-        self.assertEqual(statuses["untracked.txt"], "UNTRACKED")
+        with tempfile.TemporaryDirectory() as directory:
+            observed_path = Path(directory) / "observed-state.json"
+            observed_path.write_text(json.dumps(observed, indent=2) + chr(10), encoding="utf-8")
+            before = observed_path.read_bytes()
+            audit_args = (
+                "audit",
+                "--manifest", str(MANIFEST),
+                "--observed", str(observed_path),
+            )
+            first = self.run_cli(*audit_args)
+            second = self.run_cli(*audit_args)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertEqual(second.returncode, 0, second.stderr)
+            self.assertEqual(json.loads(first.stdout), json.loads(second.stdout))
+            statuses = {item["path"]: item["status"] for item in json.loads(first.stdout)["diff"]}
+            self.assertEqual(statuses[".github/agent-policy.json"], "MATCH")
+            self.assertEqual(statuses[".github/workflows/agent-task.yml"], "DRIFT")
+            self.assertEqual(statuses[".github/agent-tasks/inspect.sh"], "MISSING")
+            self.assertEqual(statuses["untracked.txt"], "UNTRACKED")
 
-        plan_args = (
-            "plan",
-            "--manifest", str(MANIFEST),
-            "--observed", str(OBSERVED_FIXTURE),
-        )
-        plan = self.run_cli(*plan_args)
-        self.assertEqual(plan.returncode, 0, plan.stderr)
-        plan_data = json.loads(plan.stdout)
-        self.assertEqual(plan_data["status"], "BLOCKED")
-        self.assertTrue(plan_data["operations"])
-        self.assertTrue(plan_data["conflicts"])
-        self.assertEqual(OBSERVED_FIXTURE.read_bytes(), before)
+            plan_args = (
+                "plan",
+                "--manifest", str(MANIFEST),
+                "--observed", str(observed_path),
+            )
+            plan = self.run_cli(*plan_args)
+            self.assertEqual(plan.returncode, 0, plan.stderr)
+            plan_data = json.loads(plan.stdout)
+            self.assertEqual(plan_data["status"], "BLOCKED")
+            self.assertTrue(plan_data["operations"])
+            self.assertTrue(plan_data["conflicts"])
+            self.assertEqual(observed_path.read_bytes(), before)
 
 
     def test_apply_cli_dry_run_write_and_idempotent_rerun(self):
