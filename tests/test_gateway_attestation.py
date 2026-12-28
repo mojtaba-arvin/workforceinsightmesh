@@ -194,5 +194,24 @@ class GatewayInitializationAttestationTests(unittest.TestCase):
             validate_attestation(**data)
 
 
+    def test_accepts_closed_dispatch_issue_with_exact_successful_gateway_result(self):
+        data = fixture()
+        data["dispatch_issue"]["state"] = "closed"
+        self.assertEqual(validate_attestation(**data), ACTOR_ID)
+
+    def test_rejects_closed_dispatch_issue_without_exact_successful_result(self):
+        data = fixture()
+        data["dispatch_issue"]["state"] = "closed"
+        data["dispatch_comments"] = []
+        with self.assertRaisesRegex(ValueError, "exactly one correlated result comment"):
+            validate_attestation(**data)
+
+    def test_rejects_closed_dispatch_pull_request_even_with_successful_result(self):
+        data = fixture()
+        data["dispatch_issue"]["state"] = "closed"
+        data["dispatch_issue"]["pull_request"] = {"url": "https://api.github.com/repos/example/gateway/pulls/600"}
+        with self.assertRaisesRegex(ValueError, "not a pull request"):
+            validate_attestation(**data)
+
 if __name__ == "__main__":
     unittest.main()
