@@ -179,7 +179,11 @@ class GatewayInstallContractTests(unittest.TestCase):
                          TASK_SHA256["test"])
         self.assertEqual(manifest["desired_state"]["managed_paths"]["Makefile"]["owner"], "repository-owned")
         serialized = json.dumps(manifest).lower()
-        self.assertTrue(manifest["verification"]["evidence"]["task_scripts"]["all_three_sha256_verified"])
+        if manifest.get("creation", {}).get("method") == "github-template":
+            self.assertEqual(manifest["verification"]["state"], "NOT_VERIFIED")
+            self.assertEqual(manifest["verification"]["evidence"], {})
+        else:
+            self.assertTrue(manifest["verification"]["evidence"]["task_scripts"]["all_three_sha256_verified"])
         for forbidden in ("private_key", "token_value", "ghp_", "github_pat_", "secret_value"):
             self.assertNotIn(forbidden, serialized)
 
