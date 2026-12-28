@@ -4,7 +4,7 @@
 
 WorkforceInsightMesh is a proposed product for building role-aware employee profiles, interpreting performance trends in their working context, highlighting meaningful changes, and preparing evidence-based review summaries and training recommendations.
 
-<badge>Concept and discovery</badge>
+**Stage:** Concept and discovery.
 
 ## Product status
 

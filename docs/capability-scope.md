@@ -60,6 +60,7 @@ The EU AI Act identifies certain worker-monitoring and worker-performance-evalua
 
 References:
 - [EU AI Act — Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng)
+- [Article 6 — classification rules](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6)
 - [Annex III — employment use cases](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3)
 - [Article 26 — deployer obligations](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26)
 

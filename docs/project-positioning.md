@@ -79,7 +79,7 @@ Any future expansion into worker monitoring or consequential employment decision
 
 The EU AI Act lists certain systems used to monitor or evaluate workers' performance and behaviour, or to make decisions affecting work relationships, among employment-related high-risk use cases (Annex III, point 4). The Act also states that systems performing profiling of natural persons remain high-risk notwithstanding specified Article 6(3) exceptions. Whether a future WorkforceInsightMesh use case falls within a particular classification depends on its intended purpose and actual use; this document does not make a legal classification or compliance claim.
 
-Before any pilot involving real employee data, the product owner must establish purpose limitation, data minimization, access boundaries, retention, correction, employee transparency, appropriate human oversight, and applicable employment/privacy obligations. See the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng) and the [AI Act Annex III employment use cases](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3).
+Before any pilot involving real employee data, the product owner must establish purpose limitation, data minimization, access boundaries, retention, correction, employee transparency, appropriate human oversight, and applicable employment/privacy obligations. See the [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng), [Article 6 classification rules](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6), and [Annex III employment use cases](https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3).
 
 ## Decisions intentionally left open
 

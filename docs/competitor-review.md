@@ -7,8 +7,8 @@
 
 | Vendor | Positioning and publicly described overlap | Relevance |
 |---|---|---|
-| [Visier](https://www.visier.com/solutions/role/people-analytics/) | Workforce intelligence and people analytics; unifies people data, provides workforce metrics and benchmarks, supports planning and AI-assisted insight. Its documentation describes extending people data with business data, including sales data. | Closest direct competitor to the cross-source workforce-intelligence hypothesis. |
-| [Workday People Analytics](https://www.workday.com/en-us/ai-platform/augmented-analytics-software.html) | Augmented analytics over Workday HCM and talent data; prioritizes workforce trends and presents narratives, visualizations, and summaries. | Strong HCM-native alternative for organizations already standardized on Workday. |
+| [Visier](https://www.visier.com/solutions/role/people-analytics/) | Visier currently positions its platform as Workforce AI, with Workforce Context Engine, Workforce Insights, workforce planning, talent agents, AI governance, and ecosystem integrations. Its people-analytics material describes workforce metrics and insights; its broader platform makes cross-source workforce data a central proposition. | Closest direct competitor to the cross-source workforce-intelligence hypothesis. |
+| [Workday People Analytics](https://doc.workday.com/admin-guide/en-us/reporting-and-analytics/people-analytics/gxj1598654782604.html?toc=8) | Augmented analytics over Workday workforce data; surfaces prioritized metrics and business questions with explanatory summaries, including workforce composition, retention, hiring, talent/performance, and skills. | Strong HCM-native alternative for organizations already standardized on Workday. |
 | [Lattice Analytics and Performance](https://lattice.com/platform/analytics) | Connects performance, engagement, and talent information; offers team/adoption analytics, reviews, goals, and growth-related capabilities. | Adjacent competitor focused on people programs and performance-management workflows. |
 | [15Five Perform](https://www.15five.com/products/perform) | Performance reviews, 360-degree feedback, calibrations, talent matrices, HR dashboards, AI-assisted review support, and manager-effectiveness insights. | Adjacent competitor focused on review cycles and manager effectiveness. |
 | [Culture Amp Perform](https://www.cultureamp.com/platform/perform) | Performance conversations, goals, feedback, evaluations, and AI Coach support, alongside engagement and people-science products. | Adjacent competitor where engagement and performance workflows are central. |
@@ -41,8 +41,9 @@ This review uses vendor-published descriptions, not hands-on product tests, cust
 ## Sources
 
 - [Visier — People Analytics](https://www.visier.com/solutions/role/people-analytics/)
-- [Visier — People Transform and Vee documentation](https://www.visier.com/docs/descriptions/application/visier-people-transform/)
-- [Workday — Augmented Analytics / People Analytics](https://www.workday.com/en-us/ai-platform/augmented-analytics-software.html)
+- [Visier — Workforce Intelligence Platform](https://www.visier.com/workforce-ai/platform/)
+- [Visier — People Transform application description](https://www.visier.com/docs/descriptions/application/visier-people-transform/)
+- [Workday — People Analytics administrator guide](https://doc.workday.com/admin-guide/en-us/reporting-and-analytics/people-analytics/gxj1598654782604.html?toc=8)
 - [Lattice — Analytics](https://lattice.com/platform/analytics)
 - [Lattice — Performance](https://lattice.com/platform/performance)
 - [15Five — Perform](https://www.15five.com/products/perform)
