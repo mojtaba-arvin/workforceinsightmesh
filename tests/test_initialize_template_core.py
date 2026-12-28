@@ -20,7 +20,7 @@ class InitializerCoreTests(unittest.TestCase):
         (root / ".github").mkdir()
         policy = json.loads((ROOT / ".github/agent-policy.json").read_text(encoding="utf-8"))
         policy["trusted_actor_ids"] = []
-        policy_text = json.dumps(policy, indent=2, ensure_ascii=False) + "\\n"
+        policy_text = json.dumps(policy, indent=2, ensure_ascii=False) + chr(10)
         (root / ".github/agent-policy.json").write_text(policy_text, encoding="utf-8")
         manifest = json.loads((ROOT / "bootstrap-manifest.json").read_text(encoding="utf-8"))
         manifest["identity"]["trusted_actor_ids"] = []
@@ -28,7 +28,7 @@ class InitializerCoreTests(unittest.TestCase):
             policy_text.encode("utf-8")
         ).hexdigest()
         (root / "bootstrap-manifest.json").write_text(
-            json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n",
+            json.dumps(manifest, indent=2, ensure_ascii=False) + chr(10),
             encoding="utf-8",
         )
         template = ROOT / initializer.EXECUTION_SPEC_TEMPLATE

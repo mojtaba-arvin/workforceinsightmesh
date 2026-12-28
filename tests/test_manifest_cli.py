@@ -68,7 +68,7 @@ class ManifestCliIntegrationTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as directory:
             observed_path = Path(directory) / "observed-state.json"
-            observed_path.write_text(json.dumps(observed, indent=2) + "\\n", encoding="utf-8")
+            observed_path.write_text(json.dumps(observed, indent=2) + chr(10), encoding="utf-8")
             before = observed_path.read_bytes()
             audit_args = (
                 "audit",
