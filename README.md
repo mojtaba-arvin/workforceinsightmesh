@@ -41,6 +41,7 @@ WorkforceInsightMesh is not intended to automate hiring, firing, promotion, comp
 
 - [Product overview and positioning](docs/product-overview.md)
 - [Capability scope](docs/capability-scope.md)
+- [Product readiness and evidence gates](docs/PRODUCT-READINESS.md)
 - [Competitor review](docs/competitor-review.md)
 - [Naming and brand status](docs/naming-and-brand.md)
 - [Product discovery questions](docs/product-discovery-questions.md)
