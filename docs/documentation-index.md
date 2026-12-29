@@ -5,7 +5,7 @@ This index covers the current product-documentation set. All documents describe 
 | Document | Purpose | Status |
 |---|---|---|
 | [README](../README.md) | Public product introduction, status, scope, and safeguards | Current |
-| [Product overview and positioning](project-positioning.md) | Canonical product definition, problem hypothesis, users, boundaries, and open decisions | Current |
+| [Product overview and positioning](product-overview.md) | Canonical product definition, problem hypothesis, users, boundaries, and open decisions | Current |
 | [Capability scope](capability-scope.md) | Proposed capabilities, exclusions, evidence needs, and trust constraints | Current |
 | [Competitor review](competitor-review.md) | Public-source comparison of adjacent and direct vendors | Preliminary research |
 | [Naming and brand status](naming-and-brand.md) | Working-name assessment, similarity risks, and clearance gaps | Preliminary research |
